@@ -53,6 +53,7 @@ void pilhaprint(char deco[])
 	printf("\033[1;36m%s\033[0m\n", deco);
 	printf("%s\n\033[1;36m>>>>\033[0m", aviso);
 	fflush(stdout);
+	avs=0;
 }
 
 void menu(int ativ)
@@ -61,7 +62,7 @@ void menu(int ativ)
 		{
 			system("clear");
 			system("clear");
-			printf("menu\n\n");
+			printf("menu\n\n%s\n", aviso);
 			scanf("%s", entr);
 			avs=0;
 			if (strcmp(entr, "sair")==0)
@@ -126,22 +127,22 @@ void calcgeral(void)
 	}
 	else if (strcmp(entr, "+")==0)
 	{
-		pilha[0]=pilha[0]+pilha[1];
+		pilha[0]=pilha[1]+pilha[0];
 		mvpilha(3);
 	}
 	else if (strcmp(entr, "-")==0)
 	{
-		pilha[0]=pilha[0]-pilha[1];
+		pilha[0]=pilha[1]-pilha[0];
 		mvpilha(3);
 	}
 	else if (strcmp(entr, "*")==0)
 	{
-		pilha[0]=pilha[0]*pilha[1];
+		pilha[0]=pilha[1]*pilha[0];
 		mvpilha(3);
 	}
 	else if (strcmp(entr, "/")==0)
 	{
-		pilha[0]=pilha[0]/pilha[1];
+		pilha[0]=pilha[1]/pilha[0];
 		mvpilha(3);
 	}
 	else if (strcmp(entr, "mod")==0)
