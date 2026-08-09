@@ -13,7 +13,7 @@ char aviso[]="Inválido";
 long double pilha[tmpilha];
 long double copy=0;
 char entr[60];
-char deco[]="[======================================]";
+char deco[]="";
 
 //1 para mover pra cima (add num), 2 para mover pra baixo (del num), 3 para operações com 2 números (desce num a partir do segundo)
 void mvpilha(int mv)
@@ -48,9 +48,9 @@ void pilhaprint(char deco[])
 {
 	for (int ir=(tmpilha-1);ir>=0;ir--)
 		{
-			printf("\033[1;36m%s\033[0m\n[%d]:%.20Lf\n", deco, ir+1, pilha[ir]);
+			printf("\033[0m%s\033[0m\n\033[1;36m[%d]:%.20Lf\033[0m\n", deco, ir+1, pilha[ir]);
 		}
-	printf("\033[1;36m%s\033[0m\n", deco);
+	printf("\033[0m%s\033[0m\n", deco);
 	printf("%s\n\033[1;36m>>>>\033[0m", aviso);
 	fflush(stdout);
 	avs=0;
@@ -58,16 +58,35 @@ void pilhaprint(char deco[])
 
 void menu(int ativ)
 {
+	char radc, grausc;
 	while (ativ==1)
 		{
+			if (graus==1)
+			{
+				radc=' ';
+				grausc='*';
+			}
+			else
+			{
+				radc='*';
+				grausc=' ';
+			}
 			system("clear");
 			system("clear");
-			printf("menu\n\n%s\n", aviso);
+			printf("**[MENU]**\n-h para ajuda\nrad %c graus %c\n%s\n", radc, grausc, aviso);
 			scanf("%s", entr);
 			avs=0;
 			if (strcmp(entr, "sair")==0)
 			{
 				ativ=0;
+			}
+			else if (strcmp(entr, "rad")==0)
+			{
+				graus=0;
+			}
+			else if (strcmp(entr, "graus")==0)
+			{
+				graus=1;
 			}
 			else avs=1;
 		}
